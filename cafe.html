@@ -3,85 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نموذج 1 - كافيه ومشروبات</title>
+  <title>كافيه محمصة النخبة</title>
   <style>
     :root {
-      --bg: #1c120c;
-      --card: #2a1b12;
-      --gold: #f59e0b;
-      --accent: #b45309;
-      --dark-btn: #7c2d12;
-      --text: #fef3c7;
-      --muted: #d6c3a5;
+      --bg: #16110e;
+      --card: #241b15;
+      --gold: #e5a93c;
+      --mint: #25d366;
+      --rose: #e05a47;
+      --text: #fff7eb;
+      --muted: #cbb9a3;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at top, #3b2618, var(--bg));
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      color: var(--text);
       padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #3b291d, var(--bg) 65%);
+      color: var(--text);
     }
     .card {
       width: 100%;
-      max-width: 390px;
+      max-width: 430px;
       background: var(--card);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 22px;
-      padding: 32px 24px;
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 22px 50px rgba(0,0,0,0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .ribbon {
+      position: absolute;
+      top: 14px;
+      left: -34px;
+      background: var(--gold);
+      color: #1c120b;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 42px;
+      transform: rotate(-35deg);
+    }
+    .badge { text-align: center; font-size: 40px; margin-bottom: 6px; }
+    h1 { text-align: center; font-size: 24px; color: var(--gold); }
+    .sub { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0 18px; }
+    .phones {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .phone-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 10px;
       text-align: center;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.45);
-    }
-    .icon-accent { margin-bottom: 14px; }
-    h1 { font-size: 1.4rem; margin-bottom: 8px; color: var(--gold); }
-    .subtitle { font-size: 0.92rem; color: var(--muted); line-height: 1.6; }
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(245,158,11,0.5), transparent);
-      margin: 22px 0;
-    }
-    .actions { display: flex; flex-direction: column; gap: 12px; }
-    .btn {
-      display: block;
+      color: var(--text);
       text-decoration: none;
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: #fff;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      font-size: 13px;
     }
-    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
-    .btn-primary { background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c120c; }
-    .btn-secondary { background: linear-gradient(135deg, #10b981, #059669); }
-    .btn-tertiary { background: linear-gradient(135deg, #9a3412, #7c2d12); }
-    .footer-note { margin-top: 22px; font-size: 0.8rem; color: var(--muted); }
+    .btns { display: grid; gap: 10px; }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .btn-gold { background: var(--gold); color: #1a120a; }
+    .btn-wa { background: var(--mint); color: #092012; }
+    .btn-map { background: var(--rose); color: #fff; }
+    .socials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .soc {
+      text-align: center;
+      padding: 9px 6px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .pay {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(229,169,60,0.18), rgba(255,255,255,0.04));
+      border: 1px dashed rgba(229,169,60,0.55);
+      text-align: center;
+      font-size: 13px;
+    }
+    .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 14px; }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="icon-accent" aria-hidden="true">
-      <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
-        <path d="M16 24H42V40C42 46 37 50 31 50H27C21 50 16 46 16 40V24Z" fill="#f59e0b" fill-opacity="0.9"/>
-        <path d="M42 27H46C49 27 51 29 51 32C51 35 49 37 46 37H42" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
-        <path d="M23 12C23 15 26 16 26 19M31 10C31 13 34 14 34 17M39 12C39 15 42 16 42 19" stroke="#d6c3a5" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
+    <div class="ribbon">طازج يومياً</div>
+    <div class="badge">☕</div>
+    <h1>كافيه محمصة النخبة</h1>
+    <p class="sub">قهوة مختصة • عصائر طبيعية • توصيل سريع</p>
+
+    <div class="phones">
+      <a class="phone-box" href="tel:+963000000000">📞 اتصال 1: 09xx...</a>
+      <a class="phone-box" href="tel:+963000000001">📞 اتصال 2: 09xx...</a>
     </div>
 
-    <h1>كافيه ومحمصة النخبة</h1>
-    <p class="subtitle">قهوة مختصة • عصائر طبيعية • حلويات طازجة يومياً</p>
-
-    <div class="divider"></div>
-
-    <div class="actions">
-      <a class="btn btn-primary" href="#menu">تصفح المنيو والأسعار</a>
-      <a class="btn btn-secondary" href="https://wa.me/963000000000" target="_blank" rel="noopener">طلب عبر واتساب</a>
-      <a class="btn btn-tertiary" href="https://maps.google.com" target="_blank" rel="noopener">الموقع على الخريطة</a>
+    <div class="btns">
+      <a class="btn btn-gold" href="#menu">تصفح المنيو والأسعار</a>
+      <a class="btn btn-wa" href="https://wa.me/963000000000" target="_blank" rel="noopener">واتساب مباشر</a>
+      <a class="btn btn-map" href="https://maps.google.com" target="_blank" rel="noopener">الموقع على الخريطة</a>
     </div>
 
-    <p class="footer-note">خدمة توصيل سريعة • يومياً من 9 صباحاً حتى 12 ليلاً</p>
+    <div class="socials">
+      <a class="soc" href="https://facebook.com/yourpage" target="_blank" rel="noopener">فيسبوك</a>
+      <a class="soc" href="https://t.me/yourchannel" target="_blank" rel="noopener">تلغرام</a>
+      <a class="soc" href="https://instagram.com/yourpage" target="_blank" rel="noopener">انستغرام</a>
+    </div>
+
+    <div class="pay">
+      💳 وسيلة الدفع: <strong>شام كاش</strong> — كود/حساب: <code>SHAM-CAFE-01</code>
+    </div>
+
+    <p class="footer-note">شام كاش • تواصل مباشر</p>
   </main>
 </body>
 </html>
