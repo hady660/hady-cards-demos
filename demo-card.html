@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نموذج بطاقة رقمية احترافية</title>
+  <style>
+    :root {
+      --bg-dark: #0b111b;
+      --bg-card: rgba(18, 28, 45, 0.92);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.28);
+      --text: #f5f7fa;
+      --muted: #b8c2d1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 45%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 14px),
+        var(--bg-dark);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 28px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 0 0 1px var(--gold-soft);
+      background: linear-gradient(180deg, #132035 0%, #0d1522 55%, #090e17 100%);
+      padding: 24px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--gold-soft);
+    }
+
+    .badge {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gold);
+      background: radial-gradient(circle, rgba(212,175,55,0.18), rgba(10,16,28,0.95));
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
+    }
+
+    h1 { font-size: 22px; margin-bottom: 6px; letter-spacing: 0.2px; }
+    .subtitle { font-size: 13px; color: var(--muted); }
+
+    .box {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .box-title {
+      text-align: center;
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .contact-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .contact-num { font-size: 13px; font-weight: 700; margin-bottom: 8px; direction: ltr; }
+
+    .mini-btns { display: flex; gap: 6px; }
+    .btn {
+      flex: 1;
+      text-decoration: none;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 10px;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .call { background: linear-gradient(135deg, #e11d48, #be123c); }
+    .wa { background: linear-gradient(135deg, #16a34a, #15803d); }
+    .fb { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .ig { background: linear-gradient(135deg, #ec4899, #9333ea); }
+    .tg { background: linear-gradient(135deg, #0284c7, #0369a1); }
+
+    .pay-box { text-align: center; }
+    .pay-name { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 2px; }
+    .pay-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+
+    .qr-btn {
+      width: 100%;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #db2777, #9d174d);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .qr-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: #fff;
+      color: #111;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .qr-panel.open { display: block; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="header">
+      <div class="badge">نموذج</div>
+      <h1>اسم مشروعك أو علامتك</h1>
+      <p class="subtitle">بطاقة رقمية تفاعلية • هوية بصرية • QR فوري</p>
+    </header>
+
+    <section class="box">
+      <div class="box-title">أقسام الخدمات والمنتجات</div>
+      <p style="text-align:center; font-size:13px; color:var(--muted); line-height:1.7;">
+        تصميم متكامل للمتاجر، العيادات، المطاعم، والمراكز التجارية مع روابط مباشرة للعملاء.
+      </p>
+    </section>
+
+    <section class="box">
+      <div class="box-title">أرقام الاتصال والواتساب المباشر</div>
+      <div class="grid-2">
+        <div class="contact-item">
+          <div class="contact-label">الفرع الرئيسي</div>
+          <div class="contact-num">0900 000 000</div>
+          <div class="mini-btns">
+            <a class="btn call" href="#call-1">اتصال</a>
+            <a class="btn wa" href="#wa-1">واتساب</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">خدمة العملاء</div>
+          <div class="contact-num">0900 000 001</div>
+          <div class="mini-btns">
+            <a class="btn call" href="#call-2">اتصال</a>
+            <a class="btn wa" href="#wa-2">واتساب</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="box">
+      <div class="box-title">قنوات ومجموعات التواصل</div>
+      <div class="grid-2">
+        <a class="btn wa" href="#wa">واتساب</a>
+        <a class="btn fb" href="#fb">فيسبوك</a>
+        <a class="btn tg" href="#tg">تلغرام</a>
+        <a class="btn ig" href="#ig">إنستغرام</a>
+      </div>
+    </section>
+
+    <section class="box pay-box">
+      <div class="box-title">الدفع الإلكتروني السريع</div>
+      <div class="pay-name">محفظة / حساب تجريبي</div>
+      <div class="pay-sub">اسم المستفيد التجريبي</div>
+      <button class="qr-btn" type="button" onclick="toggleQr()">عرض QR</button>
+      <div id="qrPanel" class="qr-panel">
+        <strong>نموذج عرض للعملاء</strong><br />
+        يُستبدل برمز QR الخاص بكل زبون عند الطلب.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>نموذج تصميم بطاقات رقمية</strong><br />
+      تواصل لطلب نسختك الخاصة بهويتك الكاملة
+    </footer>
+  </main>
+
+  <script>
+    function toggleQr() {
+      document.getElementById("qrPanel").classList.toggle("open");
+    }
+  </script>
+</body>
+</html>
